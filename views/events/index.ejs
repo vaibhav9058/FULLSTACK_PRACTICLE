@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Events</title>
+  <style>
+    body { font-family: Arial; background: #f0f0f0; margin: 0; padding: 20px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    h1 { margin: 0; }
+    .org-name { background: white; padding: 10px 15px; border-radius: 3px; }
+    .logout-btn { background: #dc3545; color: white; padding: 8px 15px; text-decoration: none; border-radius: 3px; }
+    .logout-btn:hover { background: #c82333; }
+    .new-btn { display: inline-block; background: #007bff; color: white; padding: 10px 15px; text-decoration: none; border-radius: 3px; margin-bottom: 20px; }
+    .new-btn:hover { background: #0056b3; }
+    .event-item { background: white; padding: 15px; margin-bottom: 10px; border-radius: 3px; text-decoration: none; color: inherit; border: 1px solid #ddd; }
+    .event-item:hover { box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .event-name { font-weight: bold; font-size: 16px; }
+    .event-info { font-size: 14px; color: #666; margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Events</h1>
+      <div>
+        <span class="org-name"><%= currentUser ? currentUser.organization : '' %></span>
+        <a href="/logout" class="logout-btn">Logout</a>
+      </div>
+    </div>
+    <a href="/event/new" class="new-btn">New Event</a>
+    <% if (events.length === 0) { %>
+      <p>No events yet.</p>
+    <% } else { %>
+      <% events.forEach(event => { %>
+        <a href="/events/<%= event._id %>" class="event-item">
+          <div class="event-name"><%= event.eventName %></div>
+          <div class="event-info">
+            <%= new Date(event.eventDate).toDateString() %> | <%= event.location %>
+          </div>
+        </a>
+      <% }) %>
+    <% } %>
+  </div>
+</body>
+</html>

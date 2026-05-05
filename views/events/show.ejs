@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= event.eventName %></title>
+  <style>
+    body { font-family: Arial; background: #f0f0f0; margin: 0; padding: 20px; }
+    .container { background: white; padding: 40px; max-width: 600px; margin: 0 auto; border-radius: 5px; }
+    h1 { color: #333; }
+    .info { margin: 15px 0; }
+    .label { font-weight: bold; }
+    .action-buttons { margin-top: 20px; }
+    a, button { display: inline-block; padding: 8px 15px; margin-right: 10px; text-decoration: none; border-radius: 3px; border: none; cursor: pointer; font-size: 14px; }
+    .edit-btn { background: #007bff; color: white; }
+    .edit-btn:hover { background: #0056b3; }
+    .delete-btn { background: #dc3545; color: white; }
+    .delete-btn:hover { background: #c82333; }
+    .back-link { color: #666; background: #e9ecef; }
+    .back-link:hover { background: #dee2e6; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><%= event.eventName %></h1>
+    <div class="info">
+      <span class="label">Location:</span> <%= event.location %>
+    </div>
+    <div class="info">
+      <span class="label">Date:</span> <%= new Date(event.eventDate).toDateString() %>
+    </div>
+    <div class="info">
+      <span class="label">Description:</span> <%= event.description %>
+    </div>
+    <div class="info">
+      <span class="label">Max Participants:</span> <%= event.maxParticipants %>
+    </div>
+    <div class="action-buttons">
+      <a href="/events/<%= event._id %>/edit" class="edit-btn">Edit</a>
+      <form action="/events/<%= event._id %>?_method=DELETE" method="post" style="display:inline;">
+        <button type="submit" class="delete-btn">Delete</button>
+      </form>
+      <a href="/events" class="back-link">Back</a>
+    </div>
+  </div>
+</body>
+</html>
